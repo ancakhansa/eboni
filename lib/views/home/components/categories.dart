@@ -48,6 +48,7 @@ class _CategoriesState extends State<Categories> {
               color: textColor
             ),
           ),
+          Spacer(),
           GestureDetector(
             child: Text(
               "View All",
@@ -89,7 +90,7 @@ class _CategoriesState extends State<Categories> {
             Container(
               padding: EdgeInsets.all(10), // kurangi padding agar lebih kecil
               decoration: BoxDecoration(
-                color: selectedIndex == index ? primaryColor : Colors.grey,
+                color: selectedIndex == index ? primaryColor.withOpacity(0.2) : Colors.grey.withOpacity(0.0),
                 shape: BoxShape.circle,
               ),
               child: Icon(

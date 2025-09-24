@@ -1,15 +1,15 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_application_1/models/products_model.dart';
 import 'package:flutter_application_1/utils/consts.dart';
 import 'package:flutter_application_1/views/auth/login_screen.dart';
 import 'package:flutter_application_1/views/auth/register_screen.dart';
+import 'package:flutter_application_1/views/detail/detail_screen.dart';
 import 'package:flutter_application_1/views/home/catalogue_screen.dart';
 import 'package:flutter_application_1/views/onboarding/onboarding_screen.dart';
-
 
 void main() {
   runApp(OwalaApp());
 }
-
 
 class OwalaApp extends StatefulWidget {
   const OwalaApp({super.key});
@@ -26,27 +26,27 @@ class _OwalaAppState extends State<OwalaApp> {
       title: "Owala App",
       theme: ThemeData(
         fontFamily: 'Plus Jakarta Sans',
-        visualDensity: VisualDensity.adaptivePlatformDensity, // mengatur kepadatan disetiap platform
+        visualDensity: VisualDensity.adaptivePlatformDensity,
         textTheme: TextTheme(
-          bodyMedium: TextStyle(
-            color: textColor
-          ),
-          bodySmall: TextStyle(
-            color: textColor
-          ),
-        ),
+          bodyMedium: TextStyle(color: textColor),
+          bodySmall: TextStyle(color: textColor)
+        ), // mengatur kepadatan di setiap platform
         scaffoldBackgroundColor: Colors.white
       ),
-      // initialRoute: untuk mendefinisikan kelas apa yang
-      // saat aplikasi dijalankan
-      initialRoute: '/login',
+      // initialRoute: untuk mendefinisikan kelas apa yang akan tampil pertama kali saat aplikasi dijalankan
+      initialRoute: '/onboarding',
       routes: {
-        '/onboarding' : (context) => OnboardingScreen(),
-        '/login' : (context) => LoginScreen(),
-        '/register' : (context) => RegisterScreen(),
-        'catalogure' : (context) => CatalogueScreen()
+        '/onboarding': (context) => OnboardingScreen(),
+        '/login': (context) => LoginScreen(),
+        '/register': (context) => RegisterScreen(),
+        '/catalogue': (context) => CatalogueScreen(),
+        '/detail': (context) => DetailScreen(
+          // ModalRoute adalah kelas yang wajib dipanggil ketika akan melakukan navigasi dengan membawa data
+          product: ModalRoute.of(context)!.settings.arguments as ProductsModel,
+          
+        )
       },
+      
     );
   }
-  
 }

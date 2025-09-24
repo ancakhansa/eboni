@@ -1,5 +1,11 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_application_1/utils/consts.dart';
 import 'package:flutter_application_1/views/home/components/app_bar.dart';
+import 'package:flutter_application_1/views/home/components/balance_card.dart';
+import 'package:flutter_application_1/views/home/components/banner_slider.dart';
+import 'package:flutter_application_1/views/home/components/buttom_nav_bar.dart';
+import 'package:flutter_application_1/views/home/components/categories.dart';
+import 'package:flutter_application_1/views/home/components/drinkware_grid.dart';
 
 class CatalogueScreen extends StatefulWidget {
   const CatalogueScreen({super.key});
@@ -26,6 +32,33 @@ class _CatalogueScreenState extends State<CatalogueScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: _selectedIndex == 0 ? CatalogueAppBar() : null,
+      body: _selectedIndex == 0
+          ? SingleChildScrollView(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                BallanceCard(),
+                BannerSlider(),
+                SizedBox(height: 15),
+                Categories(),
+                SizedBox(height: 15),
+                Padding(
+                padding: EdgeInsets.all(defaultPadding),
+                child: Text(
+                  "Drinkware",
+                  style: TextStyle(
+                    fontSize: 18,
+                    fontWeight: FontWeight.bold,
+                    color: textColor
+                  ),
+                ),
+                ),
+                DrinkwareGrid()
+              ],
+            ),
+          )
+          : _widgetOptions[_selectedIndex - 1], // karena tab ke -0 adalah katalog screen
+          bottomNavigationBar: BottomNavbar(selectedIndex: selectedIndex, onItemsTapped: _onItemTapped),
     );
   }
 }
