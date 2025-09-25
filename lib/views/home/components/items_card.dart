@@ -31,13 +31,13 @@ class ItemsCard extends StatelessWidget {
           SizedBox(height: 5),
           Text(
             product.title,
-            style: TextStyle(color: textColor, fontWeight: FontWeight.bold),
+            style: TextStyle(color: textColor1, fontWeight: FontWeight.bold),
           ),
           SizedBox(height: 5),
           Text(
             product.getFormattedPrice(),
             style: TextStyle(
-              color: textColor
+              color: textColor1
             ),
           )
         ],

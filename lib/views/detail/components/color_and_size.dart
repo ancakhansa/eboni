@@ -18,7 +18,7 @@ class ColorAndSize extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text("Colors", style: TextStyle(color: textColor)),
+              Text("Colors", style: TextStyle(color: textColor1)),
               Row(
                 children: [
                   ColorPicker(color: Color(0xFF90B4C6), isSelected: true),
@@ -36,13 +36,13 @@ class ColorAndSize extends StatelessWidget {
               Text(
                 "Size",
                 style: TextStyle(
-                  color: textColor
+                  color: textColor1
                 ),
               ),
               RichText(
                 text: TextSpan(
                   style: TextStyle(
-                    color: textColor
+                    color: textColor1
                   ),
                   children:[
                     TextSpan(

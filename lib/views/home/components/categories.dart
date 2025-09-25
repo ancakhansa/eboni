@@ -2,72 +2,57 @@ import 'package:flutter/material.dart';
 import 'package:flutter_application_1/utils/consts.dart';
 
 class Categories extends StatefulWidget {
-
   const Categories({super.key});
 
   @override
   State<Categories> createState() => _CategoriesState();
 }
 
-List<Map<String, dynamic>> categories = [
-  {
-    "icon": Icons.local_drink,
-    "text": "Drinkware",
-  },
-  {
-    "icon": Icons.color_lens,
-    "text": "Color Drop",
-  },
-  {
-    "icon": Icons.card_giftcard,
-    "text": "Bundles",
-  },
-  {
-    "icon": Icons.accessibility,
-    "text": "Accesories",
-  }, 
-];
-
-int selectedIndex = 0;
-
 class _CategoriesState extends State<Categories> {
+  int selectedIndex = 0;
+
+  final List<String> categories = [
+    "Gemini Series",
+    "Happiness Series",
+    "Retina Series",
+    "Unisex Series",
+  ];
+
   @override
   Widget build(BuildContext context) {
     return Padding(
-      padding: EdgeInsets.symmetric(horizontal: 23),
+      padding: const EdgeInsets.symmetric(horizontal: 23),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Row(
             children: [
-              Text(
-            "Categories",
-            style: TextStyle(
-              fontSize: 18,
-              fontWeight: FontWeight.bold,
-              color: textColor
-            ),
-          ),
-          Spacer(),
-          GestureDetector(
-            child: Text(
-              "View All",
-              style: TextStyle(
-                color: Color(0xFF236A91),
-                fontSize: 16,
-                fontWeight: FontWeight.bold
+              const Text(
+                "Categories",
+                style: TextStyle(
+                    fontSize: 18,
+                    fontWeight: FontWeight.bold,
+                    color: secondaryColor),
               ),
-            ),
-          )
+              const Spacer(),
+              GestureDetector(
+                child: Text(
+                  "View All",
+                  style: TextStyle(
+                      color: secondaryColor,
+                      fontSize: 16,
+                      fontWeight: FontWeight.bold),
+                ),
+              )
             ],
           ),
-          SizedBox(height: defaultPadding),
+          const SizedBox(height: 16),
           SizedBox(
-            height: 65,
+            height: 40,
             child: ListView.builder(
               scrollDirection: Axis.horizontal,
               itemCount: categories.length,
-              itemBuilder: (context, index) => _buildCategory(index),
+              itemBuilder: (context, index) => buildCategory(index),
             ),
           )
         ],
@@ -75,7 +60,7 @@ class _CategoriesState extends State<Categories> {
     );
   }
 
-  GestureDetector _buildCategory(int index) {
+  Widget buildCategory(int index) {
     return GestureDetector(
       onTap: () {
         setState(() {
@@ -83,34 +68,27 @@ class _CategoriesState extends State<Categories> {
         });
       },
       child: Padding(
-        padding: EdgeInsets.symmetric(horizontal: defaultPadding),
+        padding: const EdgeInsets.symmetric(horizontal: 12),
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            Container(
-              padding: EdgeInsets.all(10), // kurangi padding agar lebih kecil
-              decoration: BoxDecoration(
-                color: selectedIndex == index ? primaryColor.withOpacity(0.2) : Colors.grey.withOpacity(0.0),
-                shape: BoxShape.circle,
-              ),
-              child: Icon(
-                categories[index]["icon"],
-                color: selectedIndex == index ? primaryColor : secondaryColor,
-                size: 20,
+            Text(
+              categories[index],
+              style: TextStyle(
+                color: selectedIndex == index ? primaryColor : Colors.grey,
+                fontWeight: selectedIndex == index ? FontWeight.bold : FontWeight.normal,
+                fontSize: 14,
               ),
             ),
-            SizedBox(height: 7),
-            Text(
-              categories[index]["text"],
-              style: TextStyle(
-                color: selectedIndex == index ? primaryColor : secondaryColor,
-                fontWeight: selectedIndex == index ? FontWeight.bold : FontWeight.normal,
-                fontSize: 12
-              ),
+            const SizedBox(height: 4),
+            Container(
+              height: 2,
+              width: 20,
+              color: selectedIndex == index ? primaryColor : Colors.transparent,
             )
           ],
         ),
-        ),
-      );
+      ),
+    );
   }
 }

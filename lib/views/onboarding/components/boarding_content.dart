@@ -11,15 +11,16 @@ class OnboardingContent extends StatelessWidget {
   Widget build(BuildContext context) {
     return Column(
       children: [
+        Spacer(),
         Image.asset(
-          'assets/images/logo.png',
+          image,
           fit: BoxFit.cover,
         ),
         Spacer(),
         Text(
-          "Owala",
+          "Eboni",
           style: TextStyle(
-            color: primaryColor,
+            color: secondaryColor,
             fontSize: getProporsionateScreenWidth(30),
             fontWeight: FontWeight.bold // buat menjadi adaptif
           ),
@@ -29,7 +30,7 @@ class OnboardingContent extends StatelessWidget {
           text,
           textAlign: TextAlign.center,
           style: TextStyle(
-            color: primaryColor
+            color: secondaryColor
           ),
         )
       ],

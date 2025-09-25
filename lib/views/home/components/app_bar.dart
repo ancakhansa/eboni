@@ -10,26 +10,26 @@ class CatalogueAppBar extends StatelessWidget implements PreferredSizeWidget{
     return AppBar(
       // 
       automaticallyImplyLeading: false,
-      backgroundColor: Colors.white,
+      backgroundColor: Color(0xFFEEEFE9),
       elevation: 0,
       title: Padding(
         padding: EdgeInsets.only(left: 16),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
+        child: Row(
+          
+          crossAxisAlignment: CrossAxisAlignment.center,
           children: [
-            Text(
-              "Location",
-              style: TextStyle(
-                color: textColor,
-                fontSize: 14,
-              ),
+            CircleAvatar(
+              radius: 18,
+              backgroundImage: AssetImage("assets/images/avatar-profile.png"),
+              backgroundColor: Colors.transparent,
             ),
+            SizedBox(width: 10),
             Text(
-              "Jakarta, Indonesia",
+              "Cooky",
               style: TextStyle(
                 fontWeight: FontWeight.bold,
                 fontSize: 16,
-                color: Colors.black,
+                color: textColor2,
               ),
             )
           ],

@@ -16,7 +16,7 @@ class Description extends StatelessWidget {
         product.description,
         style: TextStyle(
           height: 1.5,
-          color: textColor
+          color: textColor1
         ),
       ),
     );

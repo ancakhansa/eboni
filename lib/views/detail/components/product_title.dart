@@ -11,8 +11,8 @@ class ProductTitle extends StatelessWidget {
   Widget build(BuildContext context) {
     final Size size = MediaQuery.of(context).size;
 
-    const double imageWidthRatio = 0.58; // ini akan mengambil 35% dari lebar layar
-    const double imageHeightRatio = 0.36; // ini akan mengambil 20% dari tinggi layar
+    const double imageWidthRatio = 0.60; // ini akan mengambil 35% dari lebar layar
+    const double imageHeightRatio = 0.40; // ini akan mengambil 20% dari tinggi layar
 
     return Padding(
       padding: EdgeInsets.only(
@@ -23,16 +23,16 @@ class ProductTitle extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(
-            "Drinkware",
+            "Eboni",
             style: TextStyle(
-              color: textColor
+              color: textColor1
             ),
           ),
           SizedBox(height: 5,),
           Text(
             product.title,
             style: TextStyle(
-              color: textColor,
+              color: textColor1,
               fontSize: 26,
               fontWeight: FontWeight.bold
             ),
@@ -46,7 +46,7 @@ class ProductTitle extends StatelessWidget {
                     Text(
                       product.getFormattedPrice(),
                       style: TextStyle(
-                        color: textColor,
+                        color: textColor1,
                         fontSize: 22,
                         fontWeight: FontWeight.bold
                       ),
@@ -56,12 +56,15 @@ class ProductTitle extends StatelessWidget {
               ),
               Hero(
                 tag: "${product.id}",
+                child: ClipRRect(
+                 borderRadius: BorderRadius.circular(12),
                 child: Image.asset(
                   product.image,
                   width: size.width * imageWidthRatio,
                   height: size.width * imageHeightRatio,
                   fit: BoxFit.contain,
                 ),
+              )
               )
             ],
           )

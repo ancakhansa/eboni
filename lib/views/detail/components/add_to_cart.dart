@@ -59,7 +59,7 @@ class AddToCart extends StatelessWidget {
                 "BUY NOW",
                 style: TextStyle(
                   fontWeight: FontWeight.bold,
-                  color: textColor
+                  color: textColor1
                 ),
               ),
             ),

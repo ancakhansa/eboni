@@ -1,18 +1,18 @@
 import 'package:flutter_application_1/models/onboarding_model.dart';
 
-final String assetsPath = "/assets/images/drinkware/SmoothSip_TelescopeTales.png";
+final String assetsPath = "assets/images/drinkware/SmoothSip_TelescopeTales.png";
 
 List<OnboardingModel> onBoardingData = [
   OnboardingModel(
-   image: assetsPath,
-   text: "Welcome to Owala - The water bottle \nthat transforms the way you stay hydrated"
+   image: "assets/images/ob-1.png",
+   text: "Waktu jadi lebih bermakna \ndengan sentuhan alami."
    ),
   OnboardingModel(
-   image: assetsPath,
-   text: "Stylish & Eco-Friendly Design. \nStay hydrated in style while caring for our planet"
+   image: "assets/images/ob-2.png",
+   text: "Jam tangan kayu, desain \nminimalis, kualitas terjaga."
    ),
   OnboardingModel(
-   image: assetsPath,
-   text: "Ready to start your hydration journey? \nLet's explore our products!"
+   image: "assets/images/ob-3.png",
+   text: "Temukan koleksi yang \nmenampilkan siapa dirimu!!!"
    ),
 ];

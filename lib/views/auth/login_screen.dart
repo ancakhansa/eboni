@@ -26,9 +26,9 @@ class LoginScreen extends StatelessWidget {
             Text(
               "Welcome Back",
               style: TextStyle(
-                fontSize: 32,
+                fontSize: 34,
                 fontWeight: FontWeight.bold,
-                color: textColor
+                color: secondaryColor
               ),
             ),
             SizedBox(height: 8),
@@ -36,7 +36,7 @@ class LoginScreen extends StatelessWidget {
               "Please enter a form to login to this app",
               style: TextStyle(
                 fontSize: 16,
-                color: textColor
+                color: secondaryColor
               ),
             ),
             SizedBox(height: 60),
@@ -76,7 +76,7 @@ class LoginScreen extends StatelessWidget {
                       }
                     }, 
                     textColor: Colors.white, 
-                    backgroundColor: primaryColor
+                    backgroundColor: secondaryColor,
                     ),
                     SizedBox(height: 20),
                     Row(
@@ -84,7 +84,7 @@ class LoginScreen extends StatelessWidget {
                         Expanded(
                           child: Divider(
                             thickness: 1,
-                            color: textColor,
+                            color: tertiaryColor,
                           )
                         ),
                         Padding(
@@ -92,14 +92,14 @@ class LoginScreen extends StatelessWidget {
                           child: Text(
                             "or",
                             style: TextStyle(
-                              color: textColor
+                              color: textColor1
                               ),
                             ),
                         ),
                         Expanded(
                           child: Divider(
                             thickness: 1,
-                            color: textColor,
+                            color: tertiaryColor,
                           )
                         )
                       ],
@@ -128,7 +128,7 @@ class LoginScreen extends StatelessWidget {
                             "Don't have an account?",
                             style: 
                             TextStyle(
-                              color: textColor
+                              color: textColor1
                             ),
                           ),
                           TextButton(

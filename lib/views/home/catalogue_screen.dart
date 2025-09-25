@@ -37,7 +37,18 @@ class _CatalogueScreenState extends State<CatalogueScreen> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                BallanceCard(),
+                Padding(
+                  padding: EdgeInsets.only(left: 16, bottom: 8),
+                  child: Text(
+                  "Eboni",
+                  style: TextStyle(
+                  fontSize: 30,
+                  fontWeight: FontWeight.bold,
+                  color: textColor2
+                  ),
+                ),
+                ),
+                // BallanceCard(),
                 BannerSlider(),
                 SizedBox(height: 15),
                 Categories(),
@@ -49,7 +60,7 @@ class _CatalogueScreenState extends State<CatalogueScreen> {
                   style: TextStyle(
                     fontSize: 18,
                     fontWeight: FontWeight.bold,
-                    color: textColor
+                    color: textColor2
                   ),
                 ),
                 ),
@@ -57,8 +68,11 @@ class _CatalogueScreenState extends State<CatalogueScreen> {
               ],
             ),
           )
-          : _widgetOptions[_selectedIndex - 1], // karena tab ke -0 adalah katalog screen
-          bottomNavigationBar: BottomNavbar(selectedIndex: selectedIndex, onItemsTapped: _onItemTapped),
+          : _widgetOptions[_selectedIndex - 1], // index > 0 untuk tab lain
+      bottomNavigationBar: BottomNavbar(
+        selectedIndex: _selectedIndex,
+        onItemsTapped: _onItemTapped,
+      )
     );
   }
 }

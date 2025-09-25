@@ -23,15 +23,15 @@ class _OwalaAppState extends State<OwalaApp> {
   Widget build(BuildContext context) {
     return MaterialApp(
       debugShowCheckedModeBanner: false,
-      title: "Owala App",
+      title: "Eboni App",
       theme: ThemeData(
         fontFamily: 'Plus Jakarta Sans',
         visualDensity: VisualDensity.adaptivePlatformDensity,
         textTheme: TextTheme(
-          bodyMedium: TextStyle(color: textColor),
-          bodySmall: TextStyle(color: textColor)
+          bodyMedium: TextStyle(color: textColor1),
+          bodySmall: TextStyle(color: textColor1)
         ), // mengatur kepadatan di setiap platform
-        scaffoldBackgroundColor: Colors.white
+        scaffoldBackgroundColor: Color(0xFFEEEFE9)
       ),
       // initialRoute: untuk mendefinisikan kelas apa yang akan tampil pertama kali saat aplikasi dijalankan
       initialRoute: '/onboarding',

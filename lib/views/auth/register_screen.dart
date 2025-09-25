@@ -25,7 +25,7 @@ class RegisterScreen extends StatelessWidget {
           Text(
             "Register",
             style: TextStyle(
-              color: textColor,
+              color: textColor2,
               fontSize: 32,
               fontWeight: FontWeight.bold
             ),
@@ -35,7 +35,7 @@ class RegisterScreen extends StatelessWidget {
             "Please create an account to continue",
             style: TextStyle(
               fontSize: 16,
-              color: textColor
+              color: textColor1
             ),
           ),
           SizedBox(height: 30),
@@ -96,7 +96,7 @@ class RegisterScreen extends StatelessWidget {
                     Text(
                       "Already have an account?",
                       style: TextStyle(
-                        color: textColor
+                        color: textColor1
                       ),
                     ),
                     TextButton(
